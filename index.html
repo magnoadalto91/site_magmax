@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Magmax Systems — Estúdio de software</title>
 <meta name="description" content="A Magmax Systems desenha, desenvolve e opera produtos digitais próprios. Conheça o Keyu e a Captacione." />
-<meta name="theme-color" content="#0c0a26" />
+<meta name="theme-color" content="#05060d" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://picsum.photos https://fastly.picsum.photos data:; connect-src 'self'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="https://magmaxsystems.com.br/" />
@@ -39,246 +39,188 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=5" />
+<link rel="stylesheet" href="css/experience.css?v=7" />
 </head>
 <body>
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="circuitBg"></canvas>
+<!-- fundo: piso de circuito 3D + código flutuando (js/experience.js) -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glitch" id="glitch" aria-hidden="true"></div>
 
-<svg class="noise-defs" width="0" height="0">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
-</svg>
-<div class="grain" aria-hidden="true"></div>
-
-<!-- preloader: o planeta carrega no centro e depois voa até o hero -->
-<div class="preloader" id="preloader">
-  <div class="preloader-planet" id="preloaderPlanet">
-    <img class="planet-img" src="assets/planeta.webp?v=2" alt="" width="927" height="943" />
-    <img class="planet-logo" src="assets/Logo/icone.png" alt="Magmax Systems" width="256" height="256" />
-  </div>
-  <div class="preloader-bar"><span id="preloaderFill"></span></div>
+<!-- HUD fixo -->
+<div class="hud hud-tl"><span>Inovação está no nosso código</span></div>
+<div class="hud hud-tr">
+  <button class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Explore<i><b></b><b></b><b></b></i></button>
+</div>
+<a href="/" class="hud hud-bl hud-logo" aria-label="Magmax Systems — início">
+  <img src="assets/Logo/icone.png" alt="" width="40" height="40" />
+  <span>MAGMAX <em>SYSTEMS</em></span>
+</a>
+<div class="hud hud-br">
+  <svg class="wave" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 9 C5 9 6 2 9 2 C12 2 12 16 15 16 C18 16 18 6 21 6 C24 6 24 9 27 9"/></svg>
+  <a href="mailto:atendimento@magmaxsystems.com.br" class="hide-m">atendimento@magmaxsystems.com.br</a>
+  <a href="contato.html">Fale com a <b>Magmax</b></a>
 </div>
 
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<nav id="nav">
-  <a href="/" class="nav-logo" data-cursor>
-    <img src="assets/Logo/icone.png" alt="Magmax Systems" width="30" height="30" />
-    <span>MAGMAX<em>SYSTEMS</em></span>
-  </a>
-  <div class="nav-links">
-    <a href="sobre.html" data-cursor>Sobre</a>
-    <a href="produtos.html" data-cursor>Produtos</a>
-    <a href="servicos.html" data-cursor>Serviços</a>
-    <a href="contato.html" data-cursor>Contato</a>
-  </div>
-  <a href="contato.html" class="nav-cta" data-cursor>Fale com a gente</a>
-  <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
-    <span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="sobre.html" data-cursor>Sobre</a>
-  <a href="produtos.html" data-cursor>Produtos</a>
-  <a href="servicos.html" data-cursor>Serviços</a>
-  <a href="contato.html" data-cursor>Contato</a>
+<!-- menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose">Fechar &times;</button>
+  <nav>
+    <a href="#" data-go="0"><small>01</small>Keyu</a>
+    <a href="sobre.html"><small>02</small>Empresa</a>
+    <a href="produtos.html"><small>03</small>Produtos</a>
+    <a href="servicos.html"><small>04</small>Serviços</a>
+    <a href="contato.html"><small>05</small>Contato</a>
+  </nav>
 </div>
 
 <main>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="hero-copy">
-      <div class="hero-pill"><b>Novo</b> Keyu já está no ar &mdash; Captacione vem aí</div>
-      <h1 class="hero-title">Software que<br><span class="grad-text">não para</span><br>de evoluir.</h1>
-      <p class="hero-sub">A Magmax Systems desenha, desenvolve e opera produtos digitais &mdash; os nossos e os seus. Do primeiro rascunho ao suporte de cada dia.</p>
-      <div class="hero-ctas">
-        <a href="produtos.html" class="btn btn-primary" data-cursor>Conheça os produtos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="contato.html" class="btn btn-ghost" data-cursor>Fale com a gente</a>
+  <!-- ============ INTRO ============ -->
+  <section class="intro" id="intro">
+    <div class="intro-visual">
+      <div class="planet-wrap">
+        <img class="p" src="assets/planeta.webp?v=2" alt="" width="927" height="943" />
+        <img class="l" src="assets/Logo/icone.png" alt="" width="256" height="256" />
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em>MMX//CORE</em><u>LAT -23.55 · LON -46.63</u></div>
       </div>
-      <div class="hero-facts">
-        <div><strong class="grad-text">02</strong><span>produtos próprios<br>em produção</span></div>
-        <div><strong>3</strong><span>plataformas:<br>Web, iOS e Android</span></div>
-        <div><strong>100%</strong><span>engenharia<br>feita em casa</span></div>
-      </div>
+      <div class="loader" id="loader" aria-hidden="true"><b id="loaderNum">000</b><i></i><span>INICIALIZANDO SISTEMA</span></div>
     </div>
-
-    <div class="hero-stage" id="heroStage" aria-hidden="true">
-      <div class="orbit o2 back"><div class="ring"><i></i></div></div>
-      <div class="orbit o1 back"><div class="ring"><i></i></div></div>
-      <div class="hero-planet" id="heroPlanet">
-        <img class="planet-img" src="assets/planeta.webp?v=2" alt="" width="927" height="943" />
-        <img class="planet-logo" src="assets/Logo/icone.png" alt="" width="256" height="256" />
-      </div>
-      <div class="orbit o1 front"><div class="ring"><i></i></div></div>
-      <div class="orbit o2 front"><div class="ring"><i></i></div></div>
+    <div class="intro-copy">
+      <img class="intro-logo" src="assets/Logo/logo_web.webp" alt="Magmax Systems" width="800" height="522" />
+      <h1 class="title" data-glitch>Inovação<br>está no nosso<br>código</h1>
+      <div class="bar" aria-hidden="true"></div>
+      <button class="enter intro-enter" id="enterBtn"><span>Entrar</span></button>
+      <p class="lead">A Magmax Systems desenha, desenvolve e opera produtos digitais &mdash; os nossos e os seus. Cada linha de código é testada primeiro em produtos reais, com usuários reais.</p>
     </div>
-
-    <div class="hero-scroll" aria-hidden="true">role<i></i></div>
   </section>
 
-  <!-- ============ FAIXA ROLANTE ============ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Produtos digitais <em>✦</em> Web <em>✦</em> iOS &amp; Android <em>✦</em> SaaS <em>✦</em> Design de produto <em>✦</em> Engenharia <em>✦</em> IA aplicada <em>✦</em> Operação contínua <em>✦</em></span>
-      <span>Produtos digitais <em>✦</em> Web <em>✦</em> iOS &amp; Android <em>✦</em> SaaS <em>✦</em> Design de produto <em>✦</em> Engenharia <em>✦</em> IA aplicada <em>✦</em> Operação contínua <em>✦</em></span>
-    </div>
-  </div>
+  <!-- ============ SLIDER ============ -->
+  <section class="slider" id="slider" aria-roledescription="carrossel" aria-label="O que a Magmax faz">
+    <div class="counter" aria-hidden="true"><b id="cNow">01</b><i></i><span id="cNext">02</span></div>
 
-  <!-- ============ PRODUTOS ============ -->
-  <section class="section" id="produtos">
-    <div class="section-inner">
-      <div class="home-head">
+    <button class="arrow prev" id="prev" aria-label="Anterior">
+      <svg class="ring" viewBox="0 0 60 60"><circle class="track" cx="30" cy="30" r="28"/></svg>
+      <svg class="ico" viewBox="0 0 22 10"><path d="M21 5H1M5 1L1 5l4 4"/></svg>
+    </button>
+    <button class="arrow next" id="next" aria-label="Próximo">
+      <svg class="ring" viewBox="0 0 60 60"><circle class="track" cx="30" cy="30" r="28"/><circle class="prog" id="prog" cx="30" cy="30" r="28"/></svg>
+      <svg class="ico" viewBox="0 0 22 10"><path d="M1 5h20M17 1l4 4-4 4"/></svg>
+    </button>
+
+    <!-- 01 KEYU -->
+    <article class="slide" aria-label="1 de 5">
+      <div class="slide-visual">
+        <div class="holo">
+          <div class="holo-in">
+          <img src="assets/keyu.webp" alt="Keyu, o mascote do app" />
+          <div class="sweep"></div>
+          <div class="tag"><b>APP://</b>KEYU · iOS · ANDROID · WEB</div>
+          </div>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em>MMX//01 — PRODUTO</em><u>STATUS: ONLINE</u></div>
+          <div class="side-data" aria-hidden="true">
+            <div>XP DIÁRIO<b>+1.240</b><div class="meter"><i style="--w:82%"></i></div></div>
+            <div>TRILHAS<b>CONCURSOS</b><div class="meter"><i style="--w:64%"></i></div></div>
+            <div>SIMULADOS<b>CRONOMETRADOS</b><div class="meter"><i style="--w:91%"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-copy">
+        <div class="kicker">// 01 · KEYU · EDTECH</div>
+        <h2 class="title" data-glitch>Aprender</h2>
+        <p class="lead">O Keyu transforma a preparação para concursos públicos num jogo: trilhas por matéria, mascote com XP e vidas, simulados cronometrados e flash cards. Criado, mantido e operado pela Magmax.</p>
+        <a href="keyu.html" class="enter"><span>Conhecer o Keyu</span></a>
+      </div>
+    </article>
+
+    <!-- 02 CAPTACIONE -->
+    <article class="slide" aria-label="2 de 5">
+      <div class="slide-visual">
+        <div class="holo dim">
+          <div class="holo-in">
+          <img src="assets/hero-bg.webp" alt="Captacione" />
+          <div class="sweep"></div>
+          <div class="soon"><span>EM BREVE</span></div>
+          <div class="tag"><b>APP://</b>CAPTACIONE · FINTECH · GOVTECH</div>
+          </div>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em>MMX//02 — PRODUTO</em><u>STATUS: EM CONSTRUÇÃO</u></div>
+          <div class="side-data" aria-hidden="true">
+            <div>CNPJ<b>00.000.000/0001-00</b></div>
+            <div>PROGRAMAS<b>CRÉDITO · SUBVENÇÃO</b><div class="meter"><i style="--w:58%"></i></div></div>
+            <div>ELEGIBILIDADE<b>ANALISANDO…</b><div class="meter"><i style="--w:37%"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-copy">
+        <div class="kicker">// 02 · CAPTACIONE · EM BREVE</div>
+        <h2 class="title" data-glitch>Descobrir</h2>
+        <p class="lead">A partir de um CNPJ, a Captacione vai mostrar a quais programas de crédito, subvenção e incentivo uma empresa se qualifica &mdash; em minutos, de graça.</p>
+        <span class="enter" aria-disabled="true"><span>Em breve</span></span>
+      </div>
+    </article>
+
+    <!-- 03 CONSTRUIR -->
+    <article class="slide" aria-label="3 de 5">
+      <div class="slide-visual">
+        <div class="panel">
+          <div class="panel-bar"><i></i><i></i><i></i>&nbsp; src/produto.ts<span>MMX//03 — ENGENHARIA</span></div>
+          <div class="panel-body" id="codeTyping"></div>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="slide-copy">
+        <div class="kicker">// 03 · DESIGN · WEB · MOBILE · API</div>
+        <h2 class="title" data-glitch>Construir</h2>
+        <p class="lead">Do protótipo ao app nas lojas: produto e design, React/Next.js, apps para iOS e Android, backend, dados e IA aplicada &mdash; um só time, de ponta a ponta.</p>
+        <a href="servicos.html" class="enter"><span>Ver serviços</span></a>
+      </div>
+    </article>
+
+    <!-- 04 OPERAR -->
+    <article class="slide" aria-label="4 de 5">
+      <div class="slide-visual">
+        <div class="panel">
+          <div class="panel-bar"><i></i><i></i><i></i>&nbsp; magmax@prod:~<span>MMX//04 — OPERAÇÃO</span></div>
+          <div class="panel-body" id="termLog"></div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="slide-copy">
+        <div class="kicker">// 04 · DEPLOY · MONITORAMENTO · SUPORTE</div>
+        <h2 class="title" data-glitch>Operar</h2>
+        <p class="lead">Software bom não é o que sai no lançamento: é o que continua no ar &mdash; e melhorando &mdash; um ano depois. Monitoramos, damos suporte e evoluímos cada produto.</p>
+        <a href="sobre.html" class="enter"><span>A empresa</span></a>
+      </div>
+    </article>
+
+    <!-- 05 CONECTAR -->
+    <article class="slide" aria-label="5 de 5">
+      <div class="slide-visual">
         <div>
-          <div class="sec-tag reveal">Nossos produtos</div>
-          <h2 class="sec-title reveal" style="transition-delay:.05s">Feitos aqui,<br><span class="grad-text">usados de verdade.</span></h2>
-        </div>
-        <p class="sec-sub reveal" style="transition-delay:.1s">Cada produto nosso é um laboratório: tudo o que recomendamos aos clientes foi testado primeiro com usuários reais.</p>
-      </div>
-
-      <div class="home-products">
-        <a href="keyu.html" class="glass hp-card reveal" data-cursor>
-          <div class="hp-visual"><img src="assets/keyu.webp" alt="Keyu, o mascote do app" loading="lazy" /></div>
-          <div class="hp-body">
-            <div class="hp-chips"><span>EdTech</span><span>App gamificado</span><span>iOS · Android</span></div>
-            <h3>Keyu</h3>
-            <p>Trilhas gamificadas, mascote, simulados cronometrados e flash cards para quem estuda para concursos públicos.</p>
-            <span class="hp-link">Conhecer o Keyu <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <div class="glass hp-card soon reveal" style="transition-delay:.1s">
-          <div class="hp-visual">
-            <img src="assets/hero-bg.webp" alt="Captacione" loading="lazy" />
-            <span class="card-wordmark">Captacione</span>
-            <span class="hp-soon">Em breve</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-chips"><span>Fintech</span><span>GovTech</span></div>
-            <h3>Captacione</h3>
-            <p>Diagnóstico gratuito por CNPJ que mostra a quais programas de crédito, subvenção e incentivo sua empresa se qualifica.</p>
+          <div class="planet-wrap on">
+            <img class="p" src="assets/planeta.webp?v=2" alt="" width="927" height="943" />
+            <img class="l" src="assets/Logo/icone.png" alt="" width="256" height="256" />
+            <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em>MMX//05 — CONEXÃO</em><u>CANAL: ABERTO</u></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVIÇOS ============ -->
-  <section class="section" id="servicos">
-    <div class="section-inner">
-      <div class="home-head">
-        <div>
-          <div class="sec-tag reveal">O que fazemos</div>
-          <h2 class="sec-title reveal" style="transition-delay:.05s">Engenharia de<br><span class="grad-text">ponta a ponta.</span></h2>
-        </div>
-        <a href="servicos.html" class="btn btn-ghost reveal" data-cursor>Todos os serviços <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="slide-copy">
+        <div class="kicker">// 05 · VAMOS CONVERSAR</div>
+        <h2 class="title" data-glitch>Conectar</h2>
+        <p class="lead">Tem uma ideia ou um produto para evoluir? Conta pra gente o que você está tentando resolver. A primeira conversa é sem compromisso.</p>
+        <a href="contato.html" class="enter"><span>Fale com a gente</span></a>
       </div>
-
-      <div class="bento">
-        <div class="glass big reveal">
-          <div class="big-art"><img src="assets/planeta.webp?v=2" alt="" loading="lazy" /></div>
-          <div class="sec-tag" style="margin-bottom:.4rem">Do zero à operação</div>
-          <h3>Um time só cuida do produto inteiro &mdash; da ideia ao suporte.</h3>
-          <p>Sem repasse entre fornecedores: quem desenha é quem constrói, e quem constrói é quem mantém no ar.</p>
-        </div>
-        <div class="glass reveal" style="transition-delay:.05s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-          <h3>Produto &amp; Design</h3>
-          <p>Descoberta, UX e protótipo antes do código.</p>
-        </div>
-        <div class="glass reveal" style="transition-delay:.1s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>Web &amp; Mobile</h3>
-          <p>React/Next.js e apps para iOS e Android.</p>
-        </div>
-        <div class="glass reveal" style="transition-delay:.15s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
-          <h3>Backend &amp; API</h3>
-          <p>Serviços, dados e integrações que aguentam escala.</p>
-        </div>
-        <div class="glass reveal" style="transition-delay:.2s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 015 5c0 2-1 3-2 4-1 1-1 2-1 3H10c0-1 0-2-1-3-1-1-2-2-2-4a5 5 0 015-5z"/><path d="M9 21h6M10 18h4"/></svg></div>
-          <h3>Dados &amp; IA aplicada</h3>
-          <p>Automação e assistentes que economizam tempo.</p>
-        </div>
-        <div class="glass wide reveal" style="transition-delay:.25s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-          <h3>Pagamentos &amp; Assinaturas</h3>
-          <p>Checkout, cobrança recorrente e gestão de planos, ponta a ponta.</p>
-        </div>
-        <div class="glass wide reveal" style="transition-delay:.3s">
-          <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M12 20v-6M6 20v-10M18 20v-14"/></svg></div>
-          <h3>Operação contínua</h3>
-          <p>Monitoramento, suporte e evolução depois do lançamento &mdash; não só entrega.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROCESSO ============ -->
-  <section class="section" id="processo">
-    <div class="section-inner">
-      <div class="sec-tag reveal">Como trabalhamos</div>
-      <h2 class="sec-title reveal" style="transition-delay:.05s">Quatro passos, <span class="grad-text">zero mistério.</span></h2>
-      <div class="steps">
-        <div class="step reveal"><div class="step-num">01</div><h3>Descoberta</h3><p>Entendemos o problema, o público e o que significa sucesso para você.</p></div>
-        <div class="step reveal" style="transition-delay:.08s"><div class="step-num">02</div><h3>Design</h3><p>Fluxos e protótipos clicáveis, validados antes de qualquer código.</p></div>
-        <div class="step reveal" style="transition-delay:.16s"><div class="step-num">03</div><h3>Engenharia</h3><p>Entregas curtas e frequentes, com você acompanhando cada versão.</p></div>
-        <div class="step reveal" style="transition-delay:.24s"><div class="step-num">04</div><h3>Operação</h3><p>Lançamos, medimos e seguimos evoluindo o produto com você.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CHAMADA FINAL ============ -->
-  <section class="section" style="padding-top:2rem">
-    <div class="section-inner">
-      <div class="cta-band reveal">
-        <h2>Tem uma ideia?<br><span class="grad-text">Vamos tirar do papel.</span></h2>
-        <p>Conta pra gente o que você está tentando resolver. A primeira conversa é sem compromisso.</p>
-        <div class="hero-ctas">
-          <a href="contato.html" class="btn btn-primary" data-cursor>Começar uma conversa <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="mailto:atendimento@magmaxsystems.com.br" class="btn btn-ghost" data-cursor>atendimento@magmaxsystems.com.br</a>
-        </div>
-      </div>
-    </div>
+    </article>
   </section>
 
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a href="/" class="footer-logo" data-cursor>
-        <img src="assets/Logo/icone.png" alt="Magmax Systems" width="30" height="30" />
-        <span>MAGMAX<em>SYSTEMS</em></span>
-      </a>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Empresa</h4>
-          <a href="sobre.html" data-cursor>Sobre</a>
-          <a href="servicos.html" data-cursor>Serviços</a>
-          <a href="contato.html" data-cursor>Contato</a>
-        </div>
-        <div class="footer-col">
-          <h4>Produtos</h4>
-          <a href="keyu.html" data-cursor>Keyu</a>
-          <a href="captacione.html" data-cursor>Captacione</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Magmax Systems. Todos os direitos reservados.</span>
-      <span>Feito com engenharia própria — como tudo aqui.</span>
-    </div>
-  </div>
-</footer>
-
-<script src="js/circuit.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/experience.js?v=2"></script>
 </body>
 </html>
