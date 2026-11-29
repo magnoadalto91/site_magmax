@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Contato — Magmax Systems</title>
 <meta name="description" content="Fale com a Magmax Systems para evoluir um produto existente ou tirar uma ideia do papel." />
-<meta name="theme-color" content="#0c0a26" />
+<meta name="theme-color" content="#05060d" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://picsum.photos https://fastly.picsum.photos data:; connect-src 'self'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="https://magmaxsystems.com.br/contato.html" />
@@ -23,115 +23,106 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=5" />
+<link rel="stylesheet" href="css/experience.css?v=8" />
+<link rel="stylesheet" href="css/pages.css?v=1" />
 </head>
-<body>
+<body class="inner">
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="circuitBg"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glitch" id="glitch" aria-hidden="true"></div>
 
-<svg class="noise-defs" width="0" height="0">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
-</svg>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<nav id="nav" class="nav-solid">
-  <a href="/" class="nav-logo" data-cursor>
-    <img src="assets/Logo/icone.png" alt="Magmax Systems" width="26" height="26" />
-    <span>MAGMAX<em>SYSTEMS</em></span>
-  </a>
-  <div class="nav-links">
-    <a href="sobre.html" data-cursor>Sobre</a>
-    <a href="produtos.html" data-cursor>Produtos</a>
-    <a href="servicos.html" data-cursor>Serviços</a>
-    <a href="contato.html" data-cursor>Contato</a>
+<header class="hud-top">
+  <div class="hud crumb">
+    <a href="/" aria-label="Magmax Systems — início"><img src="assets/Logo/icone.png" alt="" width="30" height="30" /><span>Magmax</span></a>
+    <i>//</i><b>Contato</b>
   </div>
-  <a href="contato.html" class="nav-cta" data-cursor>Fale com a gente</a>
-  <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
-    <span></span><span></span>
-  </button>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Explore<i><b></b><b></b><b></b></i></button>
+</header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="sobre.html" data-cursor>Sobre</a>
-  <a href="produtos.html" data-cursor>Produtos</a>
-  <a href="servicos.html" data-cursor>Serviços</a>
-  <a href="contato.html" data-cursor>Contato</a>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose">Fechar &times;</button>
+  <nav>
+    <a href="/"><small>00</small>Início</a>
+    <a href="keyu.html"><small>01</small>Keyu</a>
+    <a href="sobre.html"><small>02</small>Empresa</a>
+    <a href="produtos.html"><small>03</small>Produtos</a>
+    <a href="servicos.html"><small>04</small>Serviços</a>
+    <a href="contato.html"><small>05</small>Contato</a>
+  </nav>
 </div>
 
-<main>
-  <section class="section contact" style="padding-top:clamp(7rem,13vw,10rem)">
-    <div class="section-inner contact-grid">
-      <div class="contact-copy">
-        <div class="sec-tag reveal">Contato</div>
-        <h2 class="sec-title reveal" style="transition-delay:.05s">Vamos construir<br>alguma coisa.</h2>
-        <p class="sec-text reveal" style="transition-delay:.1s">
-          Seja para evoluir um produto existente ou tirar uma ideia do papel, conta pra gente o que você
-          está tentando resolver.
-        </p>
-        <div class="contact-info reveal" style="transition-delay:.15s">
-          <a href="mailto:atendimento@magmaxsystems.com.br" data-cursor>atendimento@magmaxsystems.com.br</a>
-          <div class="contact-social">
-            <a href="#" aria-label="LinkedIn" data-cursor><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4V8h4v1.5A5.98 5.98 0 0116 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-            <a href="#" aria-label="Instagram" data-cursor><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-            <a href="#" aria-label="GitHub" data-cursor><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
-          </div>
-        </div>
+<main class="page">
+  <section class="p-hero">
+    <div class="p-copy">
+      <div class="kicker rv">// CONTATO · CANAL ABERTO</div>
+      <h1 class="title" data-glitch>Vamos<br>construir</h1>
+      <div class="bar rv" aria-hidden="true"></div>
+      <p class="lead rv d1">Seja para evoluir um produto existente ou tirar uma ideia do papel, conta pra gente o que você está tentando resolver.</p>
+      <div class="contact-lines rv d2">
+        <a href="mailto:atendimento@magmaxsystems.com.br">atendimento@magmaxsystems.com.br<span>E-MAIL →</span></a>
       </div>
-
-      <form class="contact-form reveal" style="transition-delay:.1s" id="contactForm">
-        <div class="cf-row">
-          <label>Nome</label>
-          <input type="text" id="cfNome" placeholder="Seu nome" required />
-        </div>
-        <div class="cf-row">
-          <label>E-mail</label>
-          <input type="email" id="cfEmail" placeholder="seu@email.com" required />
-        </div>
-        <div class="cf-row">
-          <label>Mensagem</label>
-          <textarea id="cfMsg" placeholder="Conta o que você precisa..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" data-cursor>Enviar mensagem<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </form>
+    </div>
+    <div class="p-visual rv d2">
+      <div class="panel">
+        <div class="panel-bar"><i></i><i></i><i></i>&nbsp; nova_mensagem.sh<span>MMX//CONTATO</span></div>
+        <form class="term-form" id="contactForm">
+          <div>
+            <label for="cfNome">&gt; NOME</label>
+            <input type="text" id="cfNome" placeholder="seu nome" required />
+          </div>
+          <div>
+            <label for="cfEmail">&gt; E-MAIL</label>
+            <input type="email" id="cfEmail" placeholder="seu@email.com" required />
+          </div>
+          <div>
+            <label for="cfMsg">&gt; MENSAGEM</label>
+            <textarea id="cfMsg" placeholder="conta o que você precisa..." required></textarea>
+          </div>
+          <button type="submit" class="enter"><span>Enviar mensagem</span></button>
+        </form>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a href="/" class="footer-logo" data-cursor>
-        <img src="assets/Logo/icone.png" alt="Magmax Systems" width="30" height="30" />
-        <span>MAGMAX<em>SYSTEMS</em></span>
+<footer class="hud-foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a href="/" class="hud-logo" aria-label="Magmax Systems — início">
+        <img src="assets/Logo/icone.png" alt="" width="40" height="40" />
+        <span>MAGMAX <em>SYSTEMS</em></span>
       </a>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Empresa</h4>
-          <a href="sobre.html" data-cursor>Sobre</a>
-          <a href="servicos.html" data-cursor>Serviços</a>
-          <a href="contato.html" data-cursor>Contato</a>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>// EMPRESA</h4>
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="contato.html">Contato</a>
         </div>
-        <div class="footer-col">
-          <h4>Produtos</h4>
-          <a href="keyu.html" data-cursor>Keyu</a>
-          <a href="captacione.html" data-cursor>Captacione</a>
+        <div class="foot-col">
+          <h4>// PRODUTOS</h4>
+          <a href="keyu.html">Keyu</a>
+          <a href="produtos.html">Captacione</a>
+        </div>
+        <div class="foot-col">
+          <h4>// CANAL</h4>
+          <a href="mailto:atendimento@magmaxsystems.com.br">E-mail</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Magmax Systems. Todos os direitos reservados.</span>
-      <span>Feito com engenharia própria — como tudo aqui.</span>
+    <div class="foot-bottom">
+      <span>© 2026 MAGMAX SYSTEMS · TODOS OS DIREITOS RESERVADOS</span>
+      <span>FEITO COM ENGENHARIA PRÓPRIA — COMO TUDO AQUI.</span>
     </div>
   </div>
 </footer>
 
-<script src="js/circuit.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/experience.js?v=3"></script>
 </body>
 </html>

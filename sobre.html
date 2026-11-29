@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sobre — Magmax Systems</title>
 <meta name="description" content="A Magmax Systems é um estúdio de software que desenha, desenvolve e opera seus próprios produtos digitais." />
-<meta name="theme-color" content="#0c0a26" />
+<meta name="theme-color" content="#05060d" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://picsum.photos https://fastly.picsum.photos data:; connect-src 'self'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="https://magmaxsystems.com.br/sobre.html" />
@@ -23,117 +23,127 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=5" />
+<link rel="stylesheet" href="css/experience.css?v=8" />
+<link rel="stylesheet" href="css/pages.css?v=1" />
 </head>
-<body>
+<body class="inner">
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="circuitBg"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glitch" id="glitch" aria-hidden="true"></div>
 
-<svg class="noise-defs" width="0" height="0">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
-</svg>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<nav id="nav" class="nav-solid">
-  <a href="/" class="nav-logo" data-cursor>
-    <img src="assets/Logo/icone.png" alt="Magmax Systems" width="26" height="26" />
-    <span>MAGMAX<em>SYSTEMS</em></span>
-  </a>
-  <div class="nav-links">
-    <a href="sobre.html" data-cursor>Sobre</a>
-    <a href="produtos.html" data-cursor>Produtos</a>
-    <a href="servicos.html" data-cursor>Serviços</a>
-    <a href="contato.html" data-cursor>Contato</a>
+<header class="hud-top">
+  <div class="hud crumb">
+    <a href="/" aria-label="Magmax Systems — início"><img src="assets/Logo/icone.png" alt="" width="30" height="30" /><span>Magmax</span></a>
+    <i>//</i><b>Sobre</b>
   </div>
-  <a href="contato.html" class="nav-cta" data-cursor>Fale com a gente</a>
-  <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
-    <span></span><span></span>
-  </button>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Explore<i><b></b><b></b><b></b></i></button>
+</header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="sobre.html" data-cursor>Sobre</a>
-  <a href="produtos.html" data-cursor>Produtos</a>
-  <a href="servicos.html" data-cursor>Serviços</a>
-  <a href="contato.html" data-cursor>Contato</a>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose">Fechar &times;</button>
+  <nav>
+    <a href="/"><small>00</small>Início</a>
+    <a href="keyu.html"><small>01</small>Keyu</a>
+    <a href="sobre.html"><small>02</small>Empresa</a>
+    <a href="produtos.html"><small>03</small>Produtos</a>
+    <a href="servicos.html"><small>04</small>Serviços</a>
+    <a href="contato.html"><small>05</small>Contato</a>
+  </nav>
 </div>
 
-<main>
-  <section class="section about" style="padding-top:clamp(7rem,13vw,10rem)">
-    <div class="section-inner about-grid">
-      <div class="about-media reveal">
-        <img src="https://picsum.photos/seed/magmax-team-11/1000/1300" alt="Equipe Magmax Systems" />
-        <div class="about-media-frame"></div>
-      </div>
-      <div class="about-copy">
-        <div class="sec-tag reveal">A empresa</div>
-        <h2 class="sec-title reveal" style="transition-delay:.05s">Um estúdio que constrói<br>e opera os próprios produtos.</h2>
-        <p class="sec-text reveal" style="transition-delay:.1s">
-          A Magmax Systems nasceu para ir além do código sob encomenda. Desenhamos, desenvolvemos e operamos
-          aplicações que resolvem problemas reais — do primeiro commit ao suporte ao usuário final. Hoje mantemos
-          dois produtos próprios em produção, construídos com a mesma disciplina de engenharia que aplicamos em
-          qualquer projeto que assinamos.
-        </p>
-        <p class="sec-text reveal" style="transition-delay:.15s">
-          Isso muda a forma como trabalhamos: cada decisão técnica é testada primeiro nos nossos próprios produtos,
-          com usuários reais, antes de virar prática recomendada para quem trabalha com a gente.
-        </p>
-        <div class="about-stats reveal" style="transition-delay:.2s">
-          <div class="astat"><strong>02</strong><span>Produtos SaaS<br>próprios em produção</span></div>
-          <div class="astat"><strong>100%</strong><span>Código, produto<br>e operação internos</span></div>
-          <div class="astat"><strong>Web·iOS·Android</strong><span>Um só time,<br>todas as plataformas</span></div>
-        </div>
+<main class="page">
+  <section class="p-hero">
+    <div class="p-copy">
+      <div class="kicker rv">// A EMPRESA · MAGMAX SYSTEMS</div>
+      <h1 class="title" data-glitch>Construir<br>e operar</h1>
+      <div class="bar rv" aria-hidden="true"></div>
+      <p class="lead rv d1">A Magmax Systems nasceu para ir além do código sob encomenda. Desenhamos, desenvolvemos e operamos aplicações que resolvem problemas reais &mdash; do primeiro commit ao suporte ao usuário final.</p>
+      <p class="lead rv d2">Hoje mantemos dois produtos próprios, construídos com a mesma disciplina de engenharia que aplicamos em qualquer projeto que assinamos.</p>
+    </div>
+    <div class="p-visual rv d2">
+      <div class="panel">
+        <div class="panel-bar"><i></i><i></i><i></i>&nbsp; manifesto.md<span>MMX//SOBRE</span></div>
+        <div class="panel-body"><span class="c"># como trabalhamos</span>
+
+<span class="k">1.</span> Toda decisão técnica é testada primeiro
+   nos <span class="f">nossos próprios produtos</span>.
+<span class="k">2.</span> Com <span class="f">usuários reais</span>, em produção.
+<span class="k">3.</span> Só depois vira prática recomendada
+   para quem trabalha com a gente.
+
+<span class="c"># stack</span>
+<span class="s">web</span> · <span class="s">ios</span> · <span class="s">android</span> · <span class="s">api</span> · <span class="s">dados</span>
+
+<span class="c"># status</span>
+<span class="n">online</span> desde o primeiro deploy<span class="caret"></span></div>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </section>
 
-  <section class="quote-section">
-    <div class="quote-bg"><img src="https://picsum.photos/seed/magmax-quote-9/1920/1080" alt="" /></div>
-    <div class="quote-overlay"></div>
-    <blockquote class="reveal">
-      “Software bom não é o que sai no dia do lançamento.<br>
-      É o que continua funcionando <span>— e melhorando —</span><br>
-      um ano depois.”
-      <cite>Magmax Systems</cite>
-    </blockquote>
+  <section class="sec">
+    <div class="readouts">
+      <div class="readout rv"><span>Produtos SaaS próprios</span><b>02</b></div>
+      <div class="readout rv d1"><span>Código, produto e operação</span><b>100% INTERNOS</b></div>
+      <div class="readout rv d2"><span>Um só time, todas as plataformas</span><b>WEB · iOS · ANDROID</b></div>
+    </div>
   </section>
+
+  <section class="sec quote">
+    <p class="rv">Software bom não é o que sai no dia do lançamento. É o que continua funcionando <span>&mdash; e melhorando &mdash;</span> um ano depois.</p>
+    <cite class="rv d1">// MAGMAX SYSTEMS</cite>
+  </section>
+
+  <section class="sec">
+    <div class="cta-strip rv">
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="p-copy" style="gap:14px">
+        <div class="kicker">// PRÓXIMO PASSO</div>
+        <h2 class="title sm" data-glitch>Vamos conversar</h2>
+      </div>
+      <a href="contato.html" class="enter"><span>Fale com a gente</span></a>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a href="/" class="footer-logo" data-cursor>
-        <img src="assets/Logo/icone.png" alt="Magmax Systems" width="30" height="30" />
-        <span>MAGMAX<em>SYSTEMS</em></span>
+<footer class="hud-foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a href="/" class="hud-logo" aria-label="Magmax Systems — início">
+        <img src="assets/Logo/icone.png" alt="" width="40" height="40" />
+        <span>MAGMAX <em>SYSTEMS</em></span>
       </a>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Empresa</h4>
-          <a href="sobre.html" data-cursor>Sobre</a>
-          <a href="servicos.html" data-cursor>Serviços</a>
-          <a href="contato.html" data-cursor>Contato</a>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>// EMPRESA</h4>
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="contato.html">Contato</a>
         </div>
-        <div class="footer-col">
-          <h4>Produtos</h4>
-          <a href="keyu.html" data-cursor>Keyu</a>
-          <a href="captacione.html" data-cursor>Captacione</a>
+        <div class="foot-col">
+          <h4>// PRODUTOS</h4>
+          <a href="keyu.html">Keyu</a>
+          <a href="produtos.html">Captacione</a>
+        </div>
+        <div class="foot-col">
+          <h4>// CANAL</h4>
+          <a href="mailto:atendimento@magmaxsystems.com.br">E-mail</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Magmax Systems. Todos os direitos reservados.</span>
-      <span>Feito com engenharia própria — como tudo aqui.</span>
+    <div class="foot-bottom">
+      <span>© 2026 MAGMAX SYSTEMS · TODOS OS DIREITOS RESERVADOS</span>
+      <span>FEITO COM ENGENHARIA PRÓPRIA — COMO TUDO AQUI.</span>
     </div>
   </div>
 </footer>
 
-<script src="js/circuit.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/experience.js?v=3"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Keyu — Magmax Systems</title>
 <meta name="description" content="Keyu: plataforma gamificada de estudos para concursos públicos, criada e operada pela Magmax Systems." />
-<meta name="theme-color" content="#0c0a26" />
+<meta name="theme-color" content="#05060d" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://picsum.photos https://fastly.picsum.photos data:; connect-src 'self'; base-uri 'self'; object-src 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="https://magmaxsystems.com.br/keyu.html" />
@@ -23,121 +23,117 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=5" />
+<link rel="stylesheet" href="css/experience.css?v=8" />
+<link rel="stylesheet" href="css/pages.css?v=1" />
 </head>
-<body>
+<body class="inner">
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="circuitBg"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glitch" id="glitch" aria-hidden="true"></div>
 
-<svg class="noise-defs" width="0" height="0">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
-</svg>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<nav id="nav" class="nav-solid">
-  <a href="/" class="nav-logo" data-cursor>
-    <img src="assets/Logo/icone.png" alt="Magmax Systems" width="26" height="26" />
-    <span>MAGMAX<em>SYSTEMS</em></span>
-  </a>
-  <div class="nav-links">
-    <a href="sobre.html" data-cursor>Sobre</a>
-    <a href="produtos.html" data-cursor>Produtos</a>
-    <a href="servicos.html" data-cursor>Serviços</a>
-    <a href="contato.html" data-cursor>Contato</a>
+<header class="hud-top">
+  <div class="hud crumb">
+    <a href="/" aria-label="Magmax Systems — início"><img src="assets/Logo/icone.png" alt="" width="30" height="30" /><span>Magmax</span></a>
+    <i>//</i><b>Keyu</b>
   </div>
-  <a href="contato.html" class="nav-cta" data-cursor>Fale com a gente</a>
-  <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
-    <span></span><span></span>
-  </button>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Explore<i><b></b><b></b><b></b></i></button>
+</header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="sobre.html" data-cursor>Sobre</a>
-  <a href="produtos.html" data-cursor>Produtos</a>
-  <a href="servicos.html" data-cursor>Serviços</a>
-  <a href="contato.html" data-cursor>Contato</a>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose">Fechar &times;</button>
+  <nav>
+    <a href="/"><small>00</small>Início</a>
+    <a href="keyu.html"><small>01</small>Keyu</a>
+    <a href="sobre.html"><small>02</small>Empresa</a>
+    <a href="produtos.html"><small>03</small>Produtos</a>
+    <a href="servicos.html"><small>04</small>Serviços</a>
+    <a href="contato.html"><small>05</small>Contato</a>
+  </nav>
 </div>
 
-<main>
-  <section class="section products" style="padding-top:clamp(7rem,13vw,10rem)">
-    <div class="section-inner" style="margin-bottom:1rem">
-      <div class="sec-tag reveal"><a href="produtos.html" style="color:inherit" data-cursor>Produtos</a></div>
-    </div>
-
-    <article class="product-block" style="border-top:none;padding-top:0" id="keyu">
-      <div class="section-inner product-grid">
-        <div class="product-copy reveal">
-          <div class="product-tag keyu-tag">EdTech · App gamificado</div>
-          <h3 class="product-title">Keyu</h3>
-          <p class="product-desc">
-            Plataforma gamificada de estudos para concursos públicos. Trilhas por matéria, sistema de vidas,
-            simulados cronometrados, flash cards e um mascote que acompanha o aluno todos os dias — para
-            transformar rotina de estudo em hábito.
-          </p>
-          <ul class="product-features">
-            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Trilhas por concurso e por matéria</li>
-            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Mascote com XP, vidas e evolução diária</li>
-            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Simulados cronometrados com gabarito real</li>
-            <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Flash cards, suporte integrado e versão web</li>
-          </ul>
-          <div class="product-meta">
-            <span>Grátis para começar</span><i></i><span>Web + iOS + Android</span><i></i><span>PRO a partir de R$ 29,17/mês</span>
+<main class="page">
+  <section class="p-hero">
+    <div class="p-visual rv">
+        <div class="holo">
+          <div class="holo-in">
+            <img src="assets/keyu.webp" alt="Keyu, o mascote do app" />
+            <div class="sweep"></div>
+            <div class="tag"><b>APP://</b>KEYU · iOS · ANDROID · WEB</div>
           </div>
-          <a href="https://www.keyu.app.br" target="_blank" rel="noopener" class="btn btn-primary keyu-btn" data-cursor>
-            Visitar keyu.app.br<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><em>MMX//01 — PRODUTO</em><u>STATUS: ONLINE</u></div>
         </div>
-        <div class="product-visual reveal" style="transition-delay:.1s">
-          <div class="pv-glow keyu-glow"></div>
-          <div class="pv-card keyu-card">
-            <img src="assets/keyu.webp" alt="Keyu" />
-            <div class="pv-overlay keyu-overlay"></div>
-            <div class="pv-ui">
-              <div class="pv-ui-top"><span>Português · Fase 2</span><span class="pv-hearts">♥ ♥ ♥ ♡</span></div>
-              <div class="pv-ui-xp"><div class="pv-ui-xp-label"><span>1.240 XP</span></div><div class="pv-ui-xp-track"><i style="width:72%"></i></div></div>
-            </div>
-          </div>
-        </div>
+      <div class="side-data" aria-hidden="true">
+        <div>XP DIÁRIO<b>+1.240</b><div class="meter"><i style="--w:82%"></i></div></div>
+        <div>VIDAS<b>♥ ♥ ♥ ♡</b><div class="meter"><i style="--w:75%"></i></div></div>
+        <div>FASE<b>PORTUGUÊS · 2</b><div class="meter"><i style="--w:64%"></i></div></div>
       </div>
-    </article>
+    </div>
+    <div class="p-copy">
+      <div class="kicker rv">// 01 · KEYU · EDTECH · APP GAMIFICADO</div>
+      <h1 class="title" data-glitch>Keyu</h1>
+      <div class="bar rv" aria-hidden="true"></div>
+      <p class="lead rv d1">Plataforma gamificada de estudos para concursos públicos. Trilhas por matéria, sistema de vidas, simulados cronometrados, flash cards e um mascote que acompanha o aluno todos os dias &mdash; para transformar rotina de estudo em hábito.</p>
+      <ul class="feats rv d2">
+        <li>Trilhas por concurso e por matéria</li>
+        <li>Mascote com XP, vidas e evolução diária</li>
+        <li>Simulados cronometrados com gabarito real</li>
+        <li>Flash cards, suporte integrado e versão web</li>
+      </ul>
+      <div class="chips rv d2"><span>GRÁTIS PARA COMEÇAR</span><span>WEB + iOS + ANDROID</span><span>PRO A PARTIR DE R$ 29,17/MÊS</span></div>
+      <a href="https://www.keyu.app.br" target="_blank" rel="noopener" class="enter rv d3"><span>Visitar keyu.app.br</span></a>
+    </div>
   </section>
+
+  <section class="sec">
+    <div class="cta-strip rv">
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="p-copy" style="gap:14px">
+        <div class="kicker">// PRÓXIMO PASSO</div>
+        <h2 class="title sm" data-glitch>Vamos conversar</h2>
+      </div>
+      <a href="contato.html" class="enter"><span>Fale com a gente</span></a>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a href="/" class="footer-logo" data-cursor>
-        <img src="assets/Logo/icone.png" alt="Magmax Systems" width="30" height="30" />
-        <span>MAGMAX<em>SYSTEMS</em></span>
+<footer class="hud-foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <a href="/" class="hud-logo" aria-label="Magmax Systems — início">
+        <img src="assets/Logo/icone.png" alt="" width="40" height="40" />
+        <span>MAGMAX <em>SYSTEMS</em></span>
       </a>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Empresa</h4>
-          <a href="sobre.html" data-cursor>Sobre</a>
-          <a href="servicos.html" data-cursor>Serviços</a>
-          <a href="contato.html" data-cursor>Contato</a>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>// EMPRESA</h4>
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="contato.html">Contato</a>
         </div>
-        <div class="footer-col">
-          <h4>Produtos</h4>
-          <a href="keyu.html" data-cursor>Keyu</a>
-          <a href="captacione.html" data-cursor>Captacione</a>
+        <div class="foot-col">
+          <h4>// PRODUTOS</h4>
+          <a href="keyu.html">Keyu</a>
+          <a href="produtos.html">Captacione</a>
+        </div>
+        <div class="foot-col">
+          <h4>// CANAL</h4>
+          <a href="mailto:atendimento@magmaxsystems.com.br">E-mail</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Magmax Systems. Todos os direitos reservados.</span>
-      <span>Feito com engenharia própria — como tudo aqui.</span>
+    <div class="foot-bottom">
+      <span>© 2026 MAGMAX SYSTEMS · TODOS OS DIREITOS RESERVADOS</span>
+      <span>FEITO COM ENGENHARIA PRÓPRIA — COMO TUDO AQUI.</span>
     </div>
   </div>
 </footer>
 
-<script src="js/circuit.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/experience.js?v=3"></script>
 </body>
 </html>

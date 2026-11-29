@@ -256,9 +256,72 @@
   }
 
   /* ──────────────────────────────────────────────────────────
+     MENU (todas as páginas)
+     ────────────────────────────────────────────────────────── */
+  var menu = $('menu'), menuBtn = $('menuBtn');
+  function openMenu() {
+    blocks();
+    menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    paused = true;
+  }
+  function closeMenu() {
+    menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    paused = false;
+  }
+  menuBtn.addEventListener('click', openMenu);
+  $('menuClose').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+  });
+  // na home, o link do Keyu leva ao slide dele em vez de trocar de página
+  Array.prototype.forEach.call(menu.querySelectorAll('[data-go]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!intro) return;
+      e.preventDefault();
+      closeMenu();
+      var to = +a.getAttribute('data-go');
+      if (!entered) enter(to); else go(to);
+    });
+  });
+
+  var intro = $('intro'), slider = $('slider');
+  if (!intro) { initInner(); return; }
+
+  /* ──────────────────────────────────────────────────────────
+     PÁGINAS INTERNAS: revelar blocos ao rolar (títulos com glitch)
+     e formulário de contato
+     ────────────────────────────────────────────────────────── */
+  function initInner() {
+    var nav = document.querySelector('.hud-top');
+    function onScroll() { if (nav) nav.classList.toggle('solid', window.scrollY > 30); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        if (en.target.hasAttribute('data-glitch')) glitch(en.target, 1100);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.rv, [data-glitch]'), function (el) { io.observe(el); });
+
+    var form = $('contactForm');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nome = $('cfNome').value.trim(), email = $('cfEmail').value.trim(), msg = $('cfMsg').value.trim();
+      var body = encodeURIComponent(msg + '\n\n— ' + nome + ' (' + email + ')');
+      window.location.href = 'mailto:atendimento@magmaxsystems.com.br?subject=' +
+        encodeURIComponent('Contato via site — ' + nome) + '&body=' + body;
+    });
+  }
+
+  /* ──────────────────────────────────────────────────────────
      INTRO: contagem 000 → 100, depois título e "Entrar"
      ────────────────────────────────────────────────────────── */
-  var intro = $('intro'), slider = $('slider');
   var loaderNum = $('loaderNum'), loader = $('loader');
   var entered = false;
 
@@ -339,7 +402,7 @@
   })(performance.now());
 
   document.addEventListener('keydown', function (e) {
-    if (menu.classList.contains('open')) { if (e.key === 'Escape') closeMenu(); return; }
+    if (menu.classList.contains('open')) return;
     if (!entered) { if (e.key === 'Enter' && intro.classList.contains('ready')) enter(); return; }
     if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
@@ -438,32 +501,6 @@
     if (slides[i].contains(codeEl)) typeCode();
     if (slides[i].contains(termEl)) runTerm();
   }
-
-  /* ──────────────────────────────────────────────────────────
-     MENU
-     ────────────────────────────────────────────────────────── */
-  var menu = $('menu'), menuBtn = $('menuBtn');
-  function openMenu() {
-    blocks();
-    menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
-    menuBtn.setAttribute('aria-expanded', 'true');
-    paused = true;
-  }
-  function closeMenu() {
-    menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    paused = false;
-  }
-  menuBtn.addEventListener('click', openMenu);
-  $('menuClose').addEventListener('click', closeMenu);
-  Array.prototype.forEach.call(menu.querySelectorAll('[data-go]'), function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      closeMenu();
-      var to = +a.getAttribute('data-go');
-      if (!entered) enter(to); else go(to);
-    });
-  });
 
   // pausa o autoplay enquanto o mouse está sobre o texto/visual do slide
   slider.addEventListener('mouseover', function (e) { paused = !!e.target.closest('.slide-copy, .slide-visual'); });
