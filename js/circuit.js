@@ -70,12 +70,7 @@
   function drawBuffer(w, h) {
     buffer.width = w;
     buffer.height = h;
-    var g = bctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#1d1850');
-    g.addColorStop(0.5, '#2a1f66');
-    g.addColorStop(1, '#3a2060');
-    bctx.fillStyle = g;
-    bctx.fillRect(0, 0, w, h);
+    bctx.clearRect(0, 0, w, h); // fundo transparente: a cor vem do body/aurora
 
     traces.forEach(function (tr) {
       bctx.beginPath();
@@ -85,7 +80,7 @@
       bctx.lineJoin = 'round';
       bctx.lineCap = 'round';
       bctx.lineWidth = 1.3;
-      bctx.strokeStyle = tr.bright ? 'rgba(244,140,200,.34)' : 'rgba(140,130,235,.2)';
+      bctx.strokeStyle = tr.bright ? 'rgba(244,114,182,.32)' : (Math.random() < .5 ? 'rgba(34,211,238,.16)' : 'rgba(150,130,255,.16)');
       bctx.stroke();
 
       tr.pts.forEach(function (p, i) {
@@ -108,7 +103,7 @@
 
   function resize() {
     var w = window.innerWidth;
-    var h = Math.max(window.innerHeight, document.documentElement.scrollHeight, document.body.scrollHeight);
+    var h = window.innerHeight; // canvas fixo, do tamanho da tela
     canvas.width = w;
     canvas.height = h;
     buildTraces(w, h);

@@ -2,54 +2,74 @@
    MAGMAX SYSTEMS — interactions
    ============================================================ */
 
-/* ── preloader ── */
+/* ── preloader: o planeta carrega no centro e voa até o hero ──
+   Aparece uma vez por sessão; depois a home abre direto. */
 (function () {
   const pre = document.getElementById('preloader');
   const fill = document.getElementById('preloaderFill');
+  const hero = document.getElementById('hero');
   if (!pre || !fill) return; // páginas internas não têm preloader
-  let p = 0;
-  const enter = () => {
-    clearInterval(timer);
+
+  const showHero = () => { if (hero) hero.classList.add('in'); };
+
+  let seen = false;
+  try { seen = sessionStorage.getItem('mmxIntro') === '1'; } catch (e) {}
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduce) {
     pre.classList.add('done');
-    const hero = document.getElementById('hero');
-    if (hero) hero.classList.add('in');
+    showHero();
+    return;
+  }
+
+  document.body.style.overflow = 'hidden';
+  const from = document.getElementById('preloaderPlanet');
+  const to = document.getElementById('heroPlanet');
+
+  const enter = () => {
+    try { sessionStorage.setItem('mmxIntro', '1'); } catch (e) {}
+    pre.classList.add('leaving');
     document.body.style.overflow = '';
+    if (from && to) {
+      // FLIP: leva o planeta do centro da tela até a posição dele no hero
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const s = b.width / a.width;
+      from.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${s})`;
+      from.addEventListener('transitionend', () => {
+        showHero();
+        pre.classList.add('done');
+      }, { once: true });
+    } else {
+      showHero();
+      setTimeout(() => pre.classList.add('done'), 900);
+    }
   };
+
+  let p = 0;
   const timer = setInterval(() => {
     p += Math.random() * 2.4 + 1.5;
     if (p >= 100) {
-      p = 100;
       clearInterval(timer);
       fill.style.width = '100%';
-      // TEMPORÁRIO: com o botão "Avançar" na tela, só entra no clique (avaliar a arte com calma)
-      if (!skip) setTimeout(enter, 250);
+      setTimeout(enter, 350);
       return;
     }
     fill.style.width = p + '%';
   }, 120);
-  const skip = document.getElementById('preloaderSkip');
-  if (skip) skip.addEventListener('click', enter);
-  document.body.style.overflow = 'hidden';
 })();
 
-/* ── scatter field: mouse parallax on tiles ── */
+/* ── hero: o palco do planeta inclina levemente seguindo o mouse ── */
 (function () {
-  const field = document.getElementById('scatterField');
-  if (!field) return;
+  const stage = document.getElementById('heroStage');
+  if (!stage) return;
   const isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (isCoarse) return;
 
-  const tiles = Array.from(field.querySelectorAll('.scatter-tile'));
-  let mx = 0, my = 0; // -1..1
-
   window.addEventListener('mousemove', (e) => {
-    mx = e.clientX / window.innerWidth - 0.5;
-    my = e.clientY / window.innerHeight - 0.5;
-    tiles.forEach((tile, i) => {
-      const depth = 6 + ((i * 37) % 14); // varied depth per tile, deterministic
-      tile.style.setProperty('--px', (mx * depth).toFixed(1) + 'px');
-      tile.style.setProperty('--py', (my * depth).toFixed(1) + 'px');
-    });
+    const mx = e.clientX / window.innerWidth - 0.5;
+    const my = e.clientY / window.innerHeight - 0.5;
+    stage.style.setProperty('--tx', (mx * 10).toFixed(2) + 'deg');
+    stage.style.setProperty('--ty', (-my * 10).toFixed(2) + 'deg');
   }, { passive: true });
 })();
 
@@ -87,7 +107,7 @@
 /* ── nav scroll state ── */
 (function () {
   const nav = document.getElementById('nav');
-  if (!nav) return; // home não tem menu superior
+  if (!nav) return;
   function onScroll() {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   }
