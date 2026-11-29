@@ -286,6 +286,87 @@
     });
   });
 
+  /* ──────────────────────────────────────────────────────────
+     FOGO DE ENERGIA em volta do globo: partículas que nascem na
+     borda, sobem tremulando e somem (mistura aditiva = brilho)
+     ────────────────────────────────────────────────────────── */
+  (function energyFire() {
+    var halos = Array.prototype.slice.call(document.querySelectorAll('.halo'));
+    if (!halos.length || reduce) return;
+
+    // "sprites" de brilho pré-desenhados, um por cor
+    function sprite(r, g, b) {
+      var s = document.createElement('canvas'); s.width = s.height = 64;
+      var x = s.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,255,255,1)');
+      gr.addColorStop(0.25, 'rgba(' + r + ',' + g + ',' + b + ',.9)');
+      gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+      return s;
+    }
+    var SPR = [sprite(34, 211, 238), sprite(34, 211, 238), sprite(120, 240, 255), sprite(244, 114, 182), sprite(139, 92, 246)];
+
+    halos.forEach(function (halo) {
+      var cv = document.createElement('canvas');
+      halo.appendChild(cv);
+      var ctx = cv.getContext('2d');
+      var parts = [], S = 0, last = 0, acc = 0;
+
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        S = cv.clientWidth;
+        cv.width = cv.height = Math.round(S * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function visible() {
+        var slide = halo.closest('.slide');
+        if (slide) return slide.classList.contains('active');
+        var it = halo.closest('.intro');
+        return !it || it.style.visibility !== 'hidden';
+      }
+      function spawn() {
+        // borda do globo; mais chamas na metade de cima (a de baixo fica atrás da base)
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (Math.random() < 0.7 ? 1.25 : 2);
+        var R = S * 0.235; // raio do globo dentro do canvas (o halo é ~68% da arte, o canvas 190% do halo)
+        parts.push({
+          x: S / 2 + Math.cos(a) * R * (0.96 + Math.random() * 0.06),
+          y: S / 2 + Math.sin(a) * R * (0.96 + Math.random() * 0.06),
+          vx: Math.cos(a) * rand(10, 40), vy: Math.sin(a) * rand(10, 40) - rand(20, 60),
+          life: 0, max: rand(0.7, 1.7), sz: rand(S * 0.016, S * 0.055),
+          w: rand(0, Math.PI * 2), spr: SPR[(Math.random() * SPR.length) | 0]
+        });
+      }
+      function frame(now) {
+        requestAnimationFrame(frame);
+        var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+        if (!visible() || document.hidden) return;
+        if (cv.clientWidth !== S) size();
+        acc += dt * 420;
+        while (acc > 1) { spawn(); acc--; }
+        ctx.clearRect(0, 0, S, S);
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = parts.length - 1; i >= 0; i--) {
+          var p = parts[i];
+          p.life += dt;
+          if (p.life >= p.max) { parts.splice(i, 1); continue; }
+          var k = p.life / p.max;
+          p.w += dt * 9;
+          p.x += (p.vx + Math.sin(p.w) * 20) * dt;   // tremula de um lado pro outro, como chama
+          p.y += p.vy * dt;
+          p.vy -= 34 * dt;                            // acelera pra cima
+          var sz = p.sz * (1 - k * 0.7);
+          ctx.globalAlpha = Math.sin(Math.PI * Math.min(1, k * 1.4)) * 0.8;
+          ctx.drawImage(p.spr, p.x - sz, p.y - sz, sz * 2, sz * 2);
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      size();
+      window.addEventListener('resize', size);
+      requestAnimationFrame(frame);
+    });
+  })();
+
   var intro = $('intro'), slider = $('slider');
   if (!intro) { initInner(); return; }
 
