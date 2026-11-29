@@ -51,12 +51,17 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .hud{position:fixed;z-index:50;display:flex;align-items:center;gap:14px;
   font-family:var(--font-t);font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .hud-tl{top:var(--pad);left:var(--pad)}
-.hud-tl::before{content:'';width:4px;height:18px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
 .hud-tr{top:var(--pad);right:var(--pad)}
-.hud-bl{bottom:var(--pad);left:var(--pad)}
 .hud-br{bottom:var(--pad);right:var(--pad);gap:28px}
 .hud-br a{transition:color .2s}
 .hud-br a:hover,.hud-br a b{color:var(--ink)}
+/* logo + trilha no canto superior (igual em todas as páginas) */
+.crumb{display:flex;align-items:center;gap:12px}
+.crumb a{display:flex;align-items:center;gap:10px;color:var(--ink);transition:color .2s}
+.crumb a:hover{color:var(--accent)}
+.crumb img{width:30px;height:auto;filter:drop-shadow(0 0 8px rgba(255,138,42,.4))}
+.crumb i{font-style:normal;color:var(--faint)}
+.crumb b{color:var(--accent);font-weight:600}
 .hud-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-t);font-weight:700;font-size:1.25rem;letter-spacing:.06em;color:var(--ink);text-transform:none}
 .hud-logo img{width:40px;height:auto;filter:drop-shadow(0 0 10px rgba(255,138,42,.45))}
 .hud-logo span em{font-style:normal;font-weight:400;color:var(--dim)}
@@ -267,7 +272,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
    ============================================================ */
 @media (max-width:900px){
   .grid-lines i:nth-child(2),.grid-lines i:nth-child(3){display:none}
-  .hud-tl span{display:none}
+  .hud-tl .tagline,.hud-tl i{display:none}
   .hud-br{gap:16px;font-size:.66rem}
   .hud-br .hide-m{display:none}
   .hud-logo img{width:32px}.hud-logo{font-size:1rem}
