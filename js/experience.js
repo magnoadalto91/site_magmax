@@ -8,6 +8,29 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id) { return document.getElementById(id); }
+
+  /* ── versão: se o HTML veio de um cache antigo, recarrega a página nova ──
+     tools/versionar.py grava a versão do site no <meta name="build-version">
+     e em /version.json; aqui as duas são comparadas sem usar cache. */
+  (function checkVersion() {
+    var meta = document.querySelector('meta[name="build-version"]');
+    if (!meta || !window.fetch || !window.URL) return;
+    var here = new URL(location.href);
+    if (here.searchParams.get('v') === meta.content) {   // já atualizou: limpa o ?v= da barra
+      here.searchParams.delete('v');
+      history.replaceState(history.state, '', here.pathname + here.search + here.hash);
+    }
+    fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.v || d.v === meta.content) return;
+        var key = 'mmxReload:' + d.v;   // no máximo uma tentativa por versão, para nunca entrar em loop
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+        here.searchParams.set('v', d.v);   // URL diferente = o Cloudflare e o navegador buscam o HTML de novo
+        location.replace(here.toString());
+      })
+      .catch(function () {});
+  })();
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[(Math.random() * arr.length) | 0]; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }

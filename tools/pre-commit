@@ -1,0 +1,11 @@
+#!/bin/sh
+# Versiona css/js/imagens pelo conteúdo antes de cada commit (anti-cache).
+# Roda tools/versionar.py, que atualiza os ?v= das páginas e o version.json.
+#
+# Para ativar (uma vez), na pasta do projeto:
+#   cp tools/pre-commit .git/hooks/pre-commit
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=python
+command -v python >/dev/null 2>&1 || PY=python3
+"$PY" tools/versionar.py || exit 1
+git add -- *.html version.json
