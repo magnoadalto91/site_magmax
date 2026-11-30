@@ -378,6 +378,14 @@
      e formulário de contato
      ────────────────────────────────────────────────────────── */
   function initInner() {
+    // "Voltar": volta no histórico quando veio de dentro do site; senão vai para a home
+    var backBtn = $('backBtn');
+    if (backBtn) backBtn.addEventListener('click', function (e) {
+      var fromSite = false;
+      try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+      if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+
     var nav = document.querySelector('.hud-top');
     function onScroll() { if (nav) nav.classList.toggle('solid', window.scrollY > 30); }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -461,6 +469,7 @@
     if (cur >= 0) { blocks(); scene.warp(18); }
     slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
     cur = i;
+    try { sessionStorage.setItem('mmxSlide', String(i)); } catch (e) {}
     cNow.textContent = pad(i + 1);
     cNext.textContent = pad(((i + 1) % N) + 1);
     var t = slides[i].querySelector('[data-glitch]');
@@ -472,6 +481,17 @@
   function prev() { go(cur - 1); }
   $('next').addEventListener('click', next);
   $('prev').addEventListener('click', prev);
+
+  // voltando de outra página na mesma sessão: pula a intro e reabre o slide de onde saiu
+  var saved = null;
+  try { saved = sessionStorage.getItem('mmxSlide'); } catch (e) {}
+  if (saved !== null) {
+    entered = true;
+    intro.style.opacity = '0';
+    intro.style.visibility = 'hidden';
+    slider.classList.add('on');
+    go(+saved || 0, true);
+  }
 
   // autoplay com anel de progresso na seta "próximo"
   (function tick(now) {

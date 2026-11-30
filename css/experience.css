@@ -117,8 +117,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .intro{position:fixed;inset:0;z-index:10;display:grid;grid-template-columns:61.5% 38.5%;align-items:center}
 .intro-visual{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
 .intro-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-right:var(--pad)}
-.intro-copy .intro-logo{width:min(150px,40%);opacity:0;transition:opacity 1s var(--ease)}
-.intro.ready .intro-logo{opacity:1}
 .intro-enter{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .intro.ready .intro-enter{opacity:1;transform:none}
 .intro .lead{opacity:0;transition:opacity 1.2s var(--ease) .3s}
@@ -304,7 +302,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .intro,.slide{grid-template-columns:1fr;grid-template-rows:46% 54%;align-items:start}
   .intro-visual,.slide-visual{height:100%;padding-top:70px}
   .intro-copy,.slide-copy{padding:10px var(--pad) 0;gap:16px}
-  .intro-copy .intro-logo{display:none}
   .planet-wrap{width:min(84vw,40vh)}
   .loader{bottom:0;gap:6px}
   .loader b{font-size:1.5rem}
