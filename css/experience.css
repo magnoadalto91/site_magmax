@@ -199,7 +199,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .slide-visual > *{opacity:0;transform:scale(.94) translateY(10px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
 .slide.active .slide-visual > *{opacity:1;transform:none}
 
-/* setas circulares com anel de progresso (autoplay) */
+/* setas circulares */
 .arrow{
   position:absolute;top:50%;z-index:6;width:58px;height:58px;margin-top:-29px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;color:var(--ink);
@@ -207,7 +207,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .arrow svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .arrow svg.ring circle{fill:none;stroke-width:1.5}
 .arrow svg.ring .track{stroke:rgba(255,255,255,.22)}
-.arrow svg.ring .prog{stroke:var(--ink);stroke-dasharray:176;stroke-dashoffset:176}
 .arrow.next{right:var(--pad)}
 .arrow.prev{left:var(--pad)}
 .arrow .ico{width:22px;height:10px;stroke:currentColor;stroke-width:1.4;fill:none;transition:transform .3s var(--ease)}

@@ -263,12 +263,10 @@
     blocks();
     menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
     menuBtn.setAttribute('aria-expanded', 'true');
-    paused = true;
   }
   function closeMenu() {
     menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true');
     menuBtn.setAttribute('aria-expanded', 'false');
-    paused = false;
   }
   menuBtn.addEventListener('click', openMenu);
   $('menuClose').addEventListener('click', closeMenu);
@@ -454,9 +452,8 @@
      ────────────────────────────────────────────────────────── */
   var slides = Array.prototype.slice.call(slider.querySelectorAll('.slide'));
   var N = slides.length, cur = -1;
-  var cNow = $('cNow'), cNext = $('cNext'), prog = $('prog');
-  var AUTO = 9000, autoT0 = 0, paused = false, lastNav = 0;
-  var CIRC = 176;
+  var cNow = $('cNow'), cNext = $('cNext');
+  var lastNav = 0;
 
   function go(i, force) {
     i = (i + N) % N;
@@ -473,7 +470,6 @@
     var t = slides[i].querySelector('[data-glitch]');
     if (t) glitch(t, 1100);
     onSlide(i);
-    autoT0 = performance.now();
   }
   function next() { go(cur + 1); }
   function prev() { go(cur - 1); }
@@ -492,18 +488,6 @@
     slider.classList.add('on');
     go(+saved || 0, true);
   }
-
-  // autoplay com anel de progresso na seta "próximo"
-  (function tick(now) {
-    if (cur >= 0 && !reduce) {
-      if (paused || document.hidden) autoT0 = now - (prog._k || 0) * AUTO;
-      var k = Math.min(1, (now - autoT0) / AUTO);
-      prog._k = k;
-      prog.style.strokeDashoffset = (CIRC * (1 - k)).toFixed(1);
-      if (k >= 1) next();
-    }
-    requestAnimationFrame(tick);
-  })(performance.now());
 
   document.addEventListener('keydown', function (e) {
     if (menu.classList.contains('open')) return;
@@ -605,8 +589,4 @@
     if (slides[i].contains(codeEl)) typeCode();
     if (slides[i].contains(termEl)) runTerm();
   }
-
-  // pausa o autoplay enquanto o mouse está sobre o texto/visual do slide
-  slider.addEventListener('mouseover', function (e) { paused = !!e.target.closest('.slide-copy, .slide-visual'); });
-  slider.addEventListener('mouseleave', function () { paused = false; });
 })();
