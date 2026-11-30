@@ -127,9 +127,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* planeta dentro de uma mira de HUD */
 .planet-wrap{position:relative;width:min(50vw,82vh);aspect-ratio:1099/832}
-.planet-wrap img.p{position:absolute;inset:0;width:100%;height:100%;animation:neon 2.6s ease-in-out infinite;
-  /* a arte termina cortada embaixo: some aos poucos dentro do brilho do chão */
-  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 99%);mask-image:linear-gradient(to bottom,#000 84%,transparent 99%)}
+/* a arte já vem recortada (globo + texto + base esmaecendo embaixo); a energia em volta é o canvas do fogo */
+.planet-wrap img.p{position:absolute;inset:0;width:100%;height:100%;animation:neon 2.6s ease-in-out infinite}
 /* poça de luz sob a base do projetor */
 .planet-wrap::after{content:'';position:absolute;left:8%;right:8%;bottom:-6%;height:20%;pointer-events:none;border-radius:50%;
   background:radial-gradient(ellipse at 50% 45%,rgba(120,240,255,.55) 0%,rgba(34,211,238,.28) 32%,rgba(139,92,246,.12) 55%,transparent 72%);
@@ -142,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   50%{filter:drop-shadow(0 0 16px rgba(0,235,255,.85)) drop-shadow(0 0 60px rgba(236,72,220,.45))}
 }
 /* efeito em volta do globo: halo pulsante + anéis girando (centro do globo na arte) */
-.halo{position:absolute;left:47.5%;top:45.2%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.halo{position:absolute;left:47.7%;top:46.4%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .halo::before{content:'';position:absolute;inset:-14%;border-radius:50%;
   background:radial-gradient(circle,rgba(34,211,238,.35) 0%,rgba(139,92,246,.18) 40%,transparent 68%);
   animation:halo 2.6s ease-in-out infinite}
