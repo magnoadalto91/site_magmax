@@ -381,14 +381,6 @@
      e formulário de contato
      ────────────────────────────────────────────────────────── */
   function initInner() {
-    // "Voltar": volta no histórico quando veio de dentro do site; senão vai para a home
-    var backBtn = $('backBtn');
-    if (backBtn) backBtn.addEventListener('click', function (e) {
-      var fromSite = false;
-      try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
-      if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
-    });
-
     var nav = document.querySelector('.hud-top');
     function onScroll() { if (nav) nav.classList.toggle('solid', window.scrollY > 30); }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -485,10 +477,13 @@
   $('next').addEventListener('click', next);
   $('prev').addEventListener('click', prev);
 
-  // voltando de outra página na mesma sessão: pula a intro e reabre o slide de onde saiu
+  // "Voltar" das internas (/#explorar) ou retorno na mesma sessão: pula a intro e abre
+  // direto a tela dos slides, no slide de onde a pessoa saiu (ou no primeiro)
   var saved = null;
   try { saved = sessionStorage.getItem('mmxSlide'); } catch (e) {}
-  if (saved !== null) {
+  var fromBack = location.hash === '#explorar';
+  if (fromBack) history.replaceState(null, '', location.pathname + location.search);
+  if (saved !== null || fromBack) {
     entered = true;
     intro.style.opacity = '0';
     intro.style.visibility = 'hidden';
