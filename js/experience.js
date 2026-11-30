@@ -326,12 +326,15 @@
       }
       function spawn() {
         // borda do globo; mais chamas na metade de cima (a de baixo fica atrás da base)
-        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (Math.random() < 0.7 ? 1.25 : 2);
-        var R = S * 0.235; // raio do globo dentro do canvas (o halo é ~68% da arte, o canvas 190% do halo)
+        // de cima até a altura do texto (±135°), às vezes em volta inteira
+        var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (Math.random() < 0.8 ? 1.5 : 2);
+        var R = S * 0.222;  // raio do globo dentro do canvas (o halo é ~68% da arte, o canvas 190% do halo)
+        var RX = R * 1.22;  // mais largo que o globo: vai do começo de "MAGMAX" ao fim de "SYSTEMS"
+        var k = 0.95 + Math.random() * 0.08;
         parts.push({
-          x: S / 2 + Math.cos(a) * R * (0.96 + Math.random() * 0.06),
-          y: S / 2 + Math.sin(a) * R * (0.96 + Math.random() * 0.06),
-          vx: Math.cos(a) * rand(10, 40), vy: Math.sin(a) * rand(10, 40) - rand(20, 60),
+          x: S / 2 + Math.cos(a) * RX * k,
+          y: S / 2 + Math.sin(a) * R * k,
+          vx: Math.cos(a) * rand(14, 46), vy: Math.sin(a) * rand(10, 34) - rand(20, 60),
           life: 0, max: rand(0.7, 1.7), sz: rand(S * 0.016, S * 0.055),
           w: rand(0, Math.PI * 2), spr: SPR[(Math.random() * SPR.length) | 0]
         });
@@ -341,7 +344,7 @@
         var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
         if (!visible() || document.hidden) return;
         if (cv.clientWidth !== S) size();
-        acc += dt * 420;
+        acc += dt * 520;
         while (acc > 1) { spawn(); acc--; }
         ctx.clearRect(0, 0, S, S);
         ctx.globalCompositeOperation = 'lighter';
