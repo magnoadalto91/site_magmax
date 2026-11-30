@@ -477,13 +477,12 @@
   $('next').addEventListener('click', next);
   $('prev').addEventListener('click', prev);
 
-  // "Voltar" das internas (/#explorar) ou retorno na mesma sessão: pula a intro e abre
-  // direto a tela dos slides, no slide de onde a pessoa saiu (ou no primeiro)
+  // Abrir ou atualizar a home sempre mostra a intro. Só o "Voltar" das internas
+  // (/#explorar) pula direto para os slides, no slide de onde a pessoa saiu.
   var saved = null;
   try { saved = sessionStorage.getItem('mmxSlide'); } catch (e) {}
-  var fromBack = location.hash === '#explorar';
-  if (fromBack) history.replaceState(null, '', location.pathname + location.search);
-  if (saved !== null || fromBack) {
+  if (location.hash === '#explorar') {
+    history.replaceState(null, '', location.pathname + location.search);
     entered = true;
     intro.style.opacity = '0';
     intro.style.visibility = 'hidden';
