@@ -330,12 +330,15 @@
         var a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (Math.random() < 0.8 ? 1.5 : 2);
         var R = S * 0.222;  // raio do globo dentro do canvas (o halo é ~68% da arte, o canvas 190% do halo)
         var RX = R * 1.22;  // mais largo que o globo: vai do começo de "MAGMAX" ao fim de "SYSTEMS"
-        var k = 0.95 + Math.random() * 0.08;
+        // nasce em qualquer ponto entre a borda do globo (por trás dele) e a elipse larga,
+        // preenchendo a faixa sem deixar vão escuro entre o globo e as chamas
+        var t = Math.random();
+        var rx = R * 0.9 + (RX * 1.02 - R * 0.9) * t, ry = R * (0.9 + 0.12 * t);
         parts.push({
-          x: S / 2 + Math.cos(a) * RX * k,
-          y: S / 2 + Math.sin(a) * R * k,
-          vx: Math.cos(a) * rand(14, 46), vy: Math.sin(a) * rand(10, 34) - rand(20, 60),
-          life: 0, max: rand(0.7, 1.7), sz: rand(S * 0.016, S * 0.055),
+          x: S / 2 + Math.cos(a) * rx,
+          y: S / 2 + Math.sin(a) * ry,
+          vx: Math.cos(a) * rand(10, 36), vy: Math.sin(a) * rand(8, 28) - rand(32, 85),
+          life: 0, max: rand(0.9, 2.1), sz: rand(S * 0.018, S * 0.06),
           w: rand(0, Math.PI * 2), spr: SPR[(Math.random() * SPR.length) | 0]
         });
       }
@@ -344,7 +347,7 @@
         var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
         if (!visible() || document.hidden) return;
         if (cv.clientWidth !== S) size();
-        acc += dt * 520;
+        acc += dt * 680;
         while (acc > 1) { spawn(); acc--; }
         ctx.clearRect(0, 0, S, S);
         ctx.globalCompositeOperation = 'lighter';
