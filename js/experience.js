@@ -310,7 +310,7 @@
       var cv = document.createElement('canvas');
       halo.appendChild(cv);
       var ctx = cv.getContext('2d');
-      var parts = [], S = 0, last = 0, acc = 0;
+      var parts = [], S = 0, last = 0, acc = 0, prevSpawn = 0;
 
       function size() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -334,10 +334,13 @@
         // preenchendo a faixa sem deixar vão escuro entre o globo e as chamas
         var t = Math.random();
         var rx = R * 0.9 + (RX * 1.02 - R * 0.9) * t, ry = R * (0.9 + 0.12 * t);
+        // velocidades foram ajustadas para um canvas de ~700px; em telas menores
+        // (celular) escalam junto, senão as chamas se espalham e abrem buracos
+        var f = Math.max(0.35, S / 700);
         parts.push({
           x: S / 2 + Math.cos(a) * rx,
           y: S / 2 + Math.sin(a) * ry,
-          vx: Math.cos(a) * rand(10, 36), vy: Math.sin(a) * rand(8, 28) - rand(32, 85),
+          vx: Math.cos(a) * rand(10, 36) * f, vy: (Math.sin(a) * rand(8, 28) - rand(32, 85)) * f, f: f,
           life: 0, max: rand(0.9, 2.1), sz: rand(S * 0.018, S * 0.06),
           w: rand(0, Math.PI * 2), spr: SPR[(Math.random() * SPR.length) | 0]
         });
@@ -347,7 +350,7 @@
         var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
         if (!visible() || document.hidden) return;
         if (cv.clientWidth !== S) size();
-        acc += dt * 680;
+        acc += Math.min(0.1, (now - (prevSpawn || now)) / 1000) * 680; prevSpawn = now;
         while (acc > 1) { spawn(); acc--; }
         ctx.clearRect(0, 0, S, S);
         ctx.globalCompositeOperation = 'lighter';
@@ -357,9 +360,9 @@
           if (p.life >= p.max) { parts.splice(i, 1); continue; }
           var k = p.life / p.max;
           p.w += dt * 9;
-          p.x += (p.vx + Math.sin(p.w) * 20) * dt;   // tremula de um lado pro outro, como chama
+          p.x += (p.vx + Math.sin(p.w) * 20 * p.f) * dt;   // tremula de um lado pro outro, como chama
           p.y += p.vy * dt;
-          p.vy -= 34 * dt;                            // acelera pra cima
+          p.vy -= 34 * p.f * dt;                            // acelera pra cima
           var sz = p.sz * (1 - k * 0.7);
           ctx.globalAlpha = Math.sin(Math.PI * Math.min(1, k * 1.4)) * 0.8;
           ctx.drawImage(p.spr, p.x - sz, p.y - sz, sz * 2, sz * 2);
